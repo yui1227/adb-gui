@@ -1,0 +1,7 @@
+#!/bin/zsh
+# 從 Finder 開啟時 PATH 很精簡，先補上常見的安裝位置
+export PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:$PATH"
+# 程式就在 .app 旁邊：ADB 連接工具.app/Contents/MacOS/launcher → ../../../adb_gui.py
+SCRIPT="${0:A:h}/../../../adb_gui.py"
+UV="$(command -v uv || echo "$HOME/.local/bin/uv")"
+exec "$UV" run --script "$SCRIPT" >>"$HOME/Library/Logs/adb_gui.log" 2>&1
